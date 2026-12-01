@@ -35,7 +35,8 @@ REMOVE
 GOOD TO KNOW
   - It only touches what it adds: Script\ShufflePercent and the game's one compiled script file. Other mods' files are never
     moved or deleted, and before anything of someone else's could be replaced a copy is saved to core\backup.
-  - Shuffle% only reads game timing and your saved bests. It does not write times, ghosts or leaderboard entries.
+  - Every level in a run is played as a normal level, so the game records your individual level times as usual.
+  - A full Shuffle% run has its own separate timer, kept by the mod. It does not touch the game's full-run times.
   - It does change the game's script file, though. If you play online or care about leaderboard eligibility, run
     RESTORE.cmd first. You use it at your own risk; it is an unofficial fan mod.
   - If something goes wrong, core\build\build-log.txt has the full log. In Steam, "Verify integrity of game files"

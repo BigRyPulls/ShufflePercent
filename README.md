@@ -15,7 +15,8 @@ After a game update, run `UPDATE.cmd`. To remove it, run `RESTORE.cmd` (your Shu
 Steam's *Verify integrity of game files* always puts the game back to normal.
 
 ## Good to know
-- It only reads game timing and your saved bests. It never writes times, ghosts or leaderboard entries.
+- Every level in a run is played as a normal level, so the game records your individual level times as usual.
+- A full Shuffle% run has its own separate timer, kept by the mod. It does not touch the game's full-run times.
 - It does change the game's compiled script file. Run `RESTORE.cmd` before playing online if you care about that.
 - Unofficial fan mod, not affiliated with the VHOLUME developers. Use at your own risk.
 
