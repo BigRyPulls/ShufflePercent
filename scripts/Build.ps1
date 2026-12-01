@@ -4,7 +4,7 @@
 #   Auto    : Install only if the game updated or the mod is missing; otherwise says "up to date".
 # The stock (vanilla) cache is kept in release\stock. A new game build is detected by the stock cache changing
 # (Steam replaces it) and the Steam build id; the new file becomes the new stock automatically.
-param([ValidateSet('Install', 'Check', 'Auto')][string]$Action = 'Install')
+param([ValidateSet('Install', 'Check', 'Auto')][string]$Action = 'Install', [switch]$StartGame)
 $ErrorActionPreference = 'Stop'
 $rel       = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 . "$PSScriptRoot\Common.ps1"
@@ -190,4 +190,16 @@ catch {
 finally {
     Add-Content "$build\last-result.txt" ("{0}  {1}  {2}" -f (Get-Date -Format 's'), $result, $Action)
     Stop-Transcript | Out-Null
+    if ($StartGame -and ($result -eq 'INSTALLED' -or $result -eq 'UP TO DATE')) {
+        # The compile step's game (and its crash reporter) must be fully gone, or Steam ignores the launch.
+        for ($i = 0; $i -lt 50 -and (Get-Process 'VHOLUME-Win64-Shipping', 'CrashReportClient' -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 200 }
+        Start-Sleep 2
+        Write-Host 'Starting VHOLUME through Steam...'
+        Start-Process 'steam://rungameid/4131730'
+        for ($i = 0; $i -lt 40 -and -not (Get-Process 'VHOLUME-Win64-Shipping' -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+        if (-not (Get-Process 'VHOLUME-Win64-Shipping' -ErrorAction SilentlyContinue)) {
+            Write-Host 'Steam did not start it; starting the game directly...'
+            Start-Process $exe -WorkingDirectory $bin
+        }
+    }
 }

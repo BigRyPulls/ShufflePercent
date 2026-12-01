@@ -3,7 +3,7 @@
 An extra game mode for [VHOLUME](https://store.steampowered.com/app/4131730/): random runs of the levels you pick,
 challenges against your own bests, and your own ordered playlists, with run history and splits.
 
-**[Download version 1.0.1](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.1/ShufflePercent-1.0.1-standalone.zip)**
+**[Download version 1.0.2](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.2/ShufflePercent-1.0.2-standalone.zip)**
 · [All releases](https://github.com/BigRyPulls/ShufflePercent/releases) · [Website](https://bigrypulls.github.io/ShufflePercent/) · [Changelog](CHANGELOG.md)
 
 Works with VHOLUME Steam build <!-- build -->26877153<!-- /build --> (<!-- date -->2026-11-25<!-- /date -->), Windows.
@@ -11,7 +11,7 @@ Works with VHOLUME Steam build <!-- build -->26877153<!-- /build --> (<!-- date 
 ## Install
 1. Download the zip and extract the whole folder somewhere ordinary (Documents, Desktop). Not inside the game folder.
 2. Close VHOLUME and double-click `INSTALL.cmd`. A game window opens and closes by itself while it builds; it takes a minute or two.
-3. When it says *Installed*, start the game normally. The SHUFFLE% button is in the main menu.
+3. When it says *Installed*, VHOLUME starts by itself. The SHUFFLE% button is in the main menu.
 
 ## When VHOLUME updates
 A game update switches Shuffle% off until it is rebuilt. In order:
@@ -27,6 +27,7 @@ Steam may update the game again later; repeat the copy if so. An older game vers
 <!-- versions -->
 | Shuffle% | VHOLUME Steam build | Game updated | Steam console command for that game version |
 |---|---|---|---|
+| 1.0.2 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 | 1.0.1 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 | 1.0.0 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 

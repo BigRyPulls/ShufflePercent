@@ -21,7 +21,7 @@ INSTALL
   3. Close VHOLUME. Double-click INSTALL.cmd. It finds the game through Steam by itself; if it can't, it asks you to
      paste the VHOLUME folder (or the .exe) path, or browse to it, and remembers it.
      It builds Shuffle% with the game's own compiler: a game window opens and closes by itself, it takes a minute or two.
-     When it says "Installed", start the game normally.
+     When it says "Installed", VHOLUME starts by itself through Steam.
 
 AFTER A GAME UPDATE
   Steam may replace the game's script file, which switches the mod off. In order:
