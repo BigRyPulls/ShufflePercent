@@ -2,7 +2,7 @@
 
 A VHOLUME mod for random runs, challenges and playlists.
 
-**[Download 1.0.2](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.2/ShufflePercent-1.0.2-standalone.zip)**
+**[Download 1.0.3](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.3/ShufflePercent-1.0.3-standalone.zip)**
 
 For VHOLUME Steam build <!-- build -->26877153<!-- /build --> (<!-- date -->2026-11-25<!-- /date -->), Windows. [Changelog](CHANGELOG.md)
 
@@ -40,6 +40,7 @@ Steam can update the game again later. Verify integrity of game files gets you b
 <!-- versions -->
 | Shuffle% | VHOLUME Steam build | Game updated | Steam console command for that game version |
 |---|---|---|---|
+| 1.0.3 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 | 1.0.2 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 | 1.0.1 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
 | 1.0.0 | 26877153 | 2026-11-25 | `download_depot 4131730 4131731 3802526547632874139` |
