@@ -24,9 +24,17 @@ INSTALL
      When it says "Installed", start the game normally.
 
 AFTER A GAME UPDATE
-  Steam may replace the game's script file, which switches the mod off. Double-click UPDATE.cmd: it notices the new
-  game version, rebuilds Shuffle% against it, and tells you plainly if something no longer fits (the game is then left
-  unmodded).
+  Steam may replace the game's script file, which switches the mod off. In order:
+  1. Double-click UPDATE.cmd: it rebuilds Shuffle% for the new game version, or tells you plainly if something no
+     longer fits (the game is then left unmodded).
+  2. Look for a newer Shuffle%: https://github.com/BigRyPulls/ShufflePercent/releases
+  3. Still nothing and you really want to play? Put VHOLUME back on the game version this Shuffle% was made for
+     (Steam build listed in GAME VERSION below). Steps and the Steam console command:
+     https://bigrypulls.github.io/ShufflePercent/#game-updates
+
+GAME VERSION
+  This Shuffle% was made for VHOLUME Steam build 26877153 (updated 2026-11-25).
+  Steam console command for that version: download_depot 4131730 4131731 3802526547632874139
 
 REMOVE
   Double-click RESTORE.cmd. The game goes back to its original script file. Your Shuffle% saves (settings, playlists,
