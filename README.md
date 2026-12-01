@@ -1,41 +1,41 @@
-# Shuffle% for VHOLUME
+# Shuffle%
 
-Random runs, challenges and playlists for [VHOLUME](https://store.steampowered.com/app/4131730/).
+A VHOLUME mod for random runs, challenges and playlists.
 
-### ⬇️ [Download version 1.0.2](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.2/ShufflePercent-1.0.2-standalone.zip)
+**[Download 1.0.2](https://github.com/BigRyPulls/ShufflePercent/releases/download/v1.0.2/ShufflePercent-1.0.2-standalone.zip)**
 
-Works with VHOLUME Steam build <!-- build -->26877153<!-- /build --> (<!-- date -->2026-11-25<!-- /date -->) · Windows · [changelog](CHANGELOG.md)
+For VHOLUME Steam build <!-- build -->26877153<!-- /build --> (<!-- date -->2026-11-25<!-- /date -->), Windows. [Changelog](CHANGELOG.md)
 
-![The Shuffle% menu](media/menu.jpg)
+![Shuffle% menu](media/menu.jpg)
 
-## What it does
+## Modes
 
-- **Shuffle%** – a random run through the levels you tick. Pick the length.
-- **Challenge** – 5 levels you've played, each with a target time. Beat the total.
-- **Playlist** – your own ordered lists. One-click All Author Times preset.
-- **Run history** – times, splits and PBs for every run. `F8` shows splits mid-run.
+- Shuffle%: a random run through the levels you pick.
+- Challenge: 5 levels you have times on, each with a target. Beat the total.
+- Playlist: your own lists in your own order. Has an All Author Times preset.
+
+Every run is saved with splits. Press F8 during a run to see them.
 
 ## Install
 
-1. Extract the zip somewhere normal (Desktop, Documents). **Not** in the game folder.
-2. Close VHOLUME. Run `INSTALL.cmd`.
-3. Wait about a minute. VHOLUME starts by itself. **SHUFFLE%** is in the main menu.
+1. Unzip it somewhere like your Desktop (not the game folder).
+2. Close VHOLUME and run `INSTALL.cmd`.
+3. The game starts when it's done. SHUFFLE% is in the main menu.
+
+To uninstall, run `RESTORE.cmd`.
 
 ## Game updated?
 
-1. Run `UPDATE.cmd`. Usually that's it.
-2. Still broken? Check for a [newer Shuffle%](https://github.com/BigRyPulls/ShufflePercent/releases).
-3. Nothing yet? You can put VHOLUME back on the matching version:
+Run `UPDATE.cmd`. If that doesn't fix it, check [releases](https://github.com/BigRyPulls/ShufflePercent/releases) for a new version.
 
 <details>
-<summary>How to go back to the matching game version</summary>
+<summary>No new version yet? Go back to the matching game version</summary>
 
-1. Press `Win+R`, paste `steam://open/console`, press Enter.
-2. Type the command for your Shuffle% version (table below). Wait for *Depot download complete*.
-3. Copy everything from the folder it names over your VHOLUME game folder. Run `INSTALL.cmd`.
+1. Press Win+R, enter `steam://open/console`.
+2. Run the command for your Shuffle% version from the table and wait for *Depot download complete*.
+3. Copy the downloaded files over your VHOLUME folder, then run `INSTALL.cmd`.
 
-Steam may update the game again later. Older game versions may not join players on the newest one.
-Steam's *Verify integrity of game files* takes you back to the latest version.
+Steam can update the game again later. Verify integrity of game files gets you back to the latest version.
 
 <!-- versions -->
 | Shuffle% | VHOLUME Steam build | Game updated | Steam console command for that game version |
@@ -48,13 +48,8 @@ Steam's *Verify integrity of game files* takes you back to the latest version.
 
 </details>
 
-## Remove
+## Notes
 
-Run `RESTORE.cmd`. Your Shuffle% saves are kept.
-Steam's *Verify integrity of game files* always puts the game back to normal.
+Shuffle% just loads levels for you. They play exactly like normal and your level times and PBs count. Full runs have their own timer.
 
-## Good to know
-
-- It's a level loader. Each level plays exactly as normal, and your level times and PBs count as usual.
-- Full Shuffle% runs have their own timer. The game's full-run times aren't touched.
-- Unofficial fan mod. Not affiliated with the VHOLUME developers.
+Unofficial, not affiliated with the VHOLUME devs.
