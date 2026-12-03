@@ -48,6 +48,24 @@ function Get-BuildId {
     'unknown'
 }
 function Has-Mod($p) { [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($p)).Contains('UShufflePercentSubsystem') }
+
+# Is this really the game's original script file? (#31) Another mod may already have changed it: InfiniRace
+# patches the whole file in place, and other mods could too. Refuse if another known mod's code is in it, or if
+# it is not the original SHA-256 we know for this Steam build. Only then may it be saved as the original.
+function Known-Stock([string]$b) {
+    switch ($b) {
+        '26877153' { return '0172A3A8ED284EDDBFD82505B4B36566012A5D8E2B70FA557DD859D13A5B666D' }
+    }
+    ''
+}
+function Assert-Original([string]$p, [string]$b) {
+    $t = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($p))
+    foreach ($m in @(, @('InfiniRace', 'UInfiniRaceBootSubsystem'))) {   # one row per known mod: name, a class it adds
+        if ($t.Contains($m[1])) { throw "$($m[0]) is installed (it changes the same game file). Uninstall $($m[0]) first (its Uninstall .bat), or in Steam: right-click VHOLUME > Properties > Installed Files > Verify integrity of game files. Then run this again. Nothing was changed." }
+    }
+    $k = Known-Stock $b
+    if ($k -and (Sha $p) -ne $k) { throw 'The game''s script file is not the original for this game version (another mod has probably changed it). In Steam: right-click VHOLUME > Properties > Installed Files > Verify integrity of game files, then run this again. Nothing was changed.' }
+}
 function Save-State($s) { $s | ConvertTo-Json | Set-Content $stateFile -Encoding UTF8 }
 
 $restoreLive = $null      # what to put back in Script\ if we fail / only check
@@ -62,6 +80,7 @@ try {
     if (-not (Test-Path $stock) -or -not (Test-Path $stateFile)) {
         # First run: the game's own, unmodded script cache becomes the stock copy we always build against.
         if (Has-Mod $live) { throw 'The game''s script cache is already modded. In Steam: right-click VHOLUME > Properties > Installed Files > Verify integrity of game files, then run this again.' }
+        Assert-Original $live $buildId
         Backup-File $live 'original'
         Copy-Item $live $stock -Force
         Save-State ([pscustomobject]@{ stockSha = (Sha $stock); stockBuildId = $buildId; mergedSha = ''; installedBuildId = '' })
@@ -82,6 +101,7 @@ try {
             Backup-File $live 'changed-by-other'
             throw 'The game''s script cache was changed by something else (the game itself has not updated). A backup copy was saved and nothing was touched. If another mod replaces that file, Shuffle% cannot share it - remove that mod or run Steam > Verify integrity, then try again.'
         }
+        Assert-Original $live $buildId
         New-Item -ItemType Directory -Force "$stockDir\old" | Out-Null
         Copy-Item $stock ("$stockDir\old\PrecompiledScript." + $state.stockSha.Substring(0, 8) + '.Cache') -Force
         Copy-Item $live $stock -Force

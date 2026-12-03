@@ -1,5 +1,8 @@
 # Shuffle% changelog
 
+## Unreleased
+- The installer no longer mistakes a game file changed by another mod (for example InfiniRace) for the original. It now stops and tells you to uninstall that mod or verify the game files first ([#1](https://github.com/juiceybgg/ShufflePercent/issues/1)).
+
 ## 1.0.3
 - Playlists only hold levels from the pool you are looking at. Switching between MAIN / B-SIDES / ALL / OTHER drops
   picks from categories that are no longer shown, so a B-side picked in the B-SIDES view is #1, not #33 behind hidden
